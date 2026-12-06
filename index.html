@@ -557,7 +557,7 @@
 
     <script>
         // Initialize Lucide Icons
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
 
         // Replace this default string with your permanent Google Apps Script Web App URL once deployed
         const DEFAULT_GOOGLE_SCRIPT_URL = ""; 
