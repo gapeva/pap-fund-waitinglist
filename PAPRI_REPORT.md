@@ -1,18 +1,23 @@
 # Papri report
 
 App: https://github.com/gapeva/pap-fund-waitinglist
-Test #50, 28 November 2026.
+Test #55, 06 December 2026.
 
 ## In short
 
-- Health score: 76 out of 100.
-- Problems found: 6 (0 must fix now, 3 fix soon, 3 nice to fix).
-- Fixed by Papri: 0.
-- Still open: 6.
+- Health score: 82 out of 100.
+- Problems found: 5 (0 must fix now, 2 fix soon, 3 nice to fix).
+- Fixed by Papri: 1, 0 of them merged into your main branch.
+- Still open: 4.
 
 ## What Papri changed
 
-Nothing yet. Papri changes your code only after you accept a fix and save it to GitHub.
+- Fixed: Some buttons or links have no name.
+  - What changed: The close button in the modal only contained an icon, giving it no accessible name for screen readers. Adding an aria-label provides a descriptive name, fixing the accessibility issue.
+  - Files changed: index.html
+  - Where: branch papri/fixes-test-55-21qz, pull request 4.
+  - Tested: not yet. Press Test this fix.
+  - Now: saved on a new branch, with a pull request.
 
 ## Every problem
 
@@ -20,57 +25,51 @@ Nothing yet. Papri changes your code only after you accept a fix and save it to 
 
 - How urgent: fix soon.
 - Page: http://127.0.0.1:8080/
-- What happened: Uncaught ReferenceError: tailwind is not defined
-- Suggested fix: The script that sets Tailwind configuration runs before the Tailwind library is guaranteed to be loaded, causing a ReferenceError. Initializing the global tailwind object if it doesn't exist ensures the config assignment is safe.
+- What happened: Uncaught ReferenceError: lucide is not defined
+- Suggested fix: The Lucide script was loaded from the generic URL which provides an ES module without defining the global lucide variable, causing a ReferenceError when lucide.createIcons() is called. Changing the script source to the UMD build ensures the global lucide object is available.
 - Files: index.html
 - Status: being saved
 
-## 2. A script on the page crashes (major)
+## 2. A form crashes when sent (major)
 
 - How urgent: fix soon.
 - Page: http://127.0.0.1:8080/
-- What happened: Uncaught ReferenceError: lucide is not defined
-- Suggested fix: The page tries to call lucide.createIcons() but the imported script does not expose a global 'lucide' object, causing a ReferenceError. Switching the script source to the UMD build provides the global variable, fixing the crash.
+- What happened: Form 1, sent filled with test data: A script crashed: ReferenceError: lucide is not defined
+- Suggested fix: The script crashes because it calls lucide.createIcons() even when the lucide library hasn't loaded, causing a ReferenceError. Adding a guard checks for the library before invoking it, preventing the crash while keeping functionality when lucide is available.
 - Files: index.html
 - Status: suggested, waiting for you
 
-## 3. A form crashes when sent (major)
-
-- How urgent: fix soon.
-- Page: http://127.0.0.1:8080/
-- What happened: Form 1, sent filled with test data: A script crashed: ReferenceError: tailwind is not defined
-- Suggested fix: The inline script set tailwind.config before the Tailwind library defined the global tailwind variable, causing a ReferenceError that broke the form submission. Adding a guard (window.tailwind = window.tailwind  {};) ensures the object exists before assigning the config, preventing the crash
-- Files: index.html
-- Status: suggested, waiting for you
-
-## 4. Some form fields have no label (minor)
+## 3. Some form fields have no label (minor)
 
 - How urgent: nice to fix.
 - Page: http://127.0.0.1:8080/
 - What happened: On 1 page: /. 8 in all, for example: input fullName; input phone; input email; select cadre; select licenseStatus
-- Status: no fix could be suggested
+- Suggested fix: The form inputs and selects were missing accessible labels, which can cause accessibility failures. Added appropriate aria-label attributes to each field so assistive technologies can identify them.
+- Files: index.html
+- Status: suggested, waiting for you
 
-## 5. Some buttons or links have no name (minor)
+## 4. Some buttons or links have no name (minor)
 
 - How urgent: nice to fix.
 - Page: http://127.0.0.1:8080/
 - What happened: On 1 page: /. 1 in all, for example: button
-- Suggested fix: The modal close button only contains an icon, giving it no accessible name for screen readers. Adding an aria-label provides a descriptive name, fixing the accessibility issue.
+- Suggested fix: The close button in the modal only contained an icon, giving it no accessible name for screen readers. Adding an aria-label provides a descriptive name, fixing the accessibility issue.
 - Files: index.html
-- Status: suggested, waiting for you
+- Status: saved on a new branch, with a pull request, pull request 4
 
-## 6. The page has no description for search results (minor)
+## 5. The page has no description for search results (minor)
 
 - How urgent: nice to fix.
 - Page: http://127.0.0.1:8080/
 - What happened: On 1 page: /
-- Suggested fix: The page lacked a meta description, so search engines show no description for search results. Added a meta name="description" tag after the viewport meta tag to provide a concise summary of the page content.
+- Suggested fix: The page lacked a meta description, which is required for search result snippets. Added a meta name="description" tag right after the title element to provide a concise summary for SEO.
 - Files: index.html
 - Status: suggested, waiting for you
 
 ## What to do next
 
-- Fix the 3 serious problems first: open them in Fixes and code and ask Papri for a fix.
+- Fix the 2 serious problems first: open them in Fixes and code and ask Papri for a fix.
+- Test the 1 saved fix: press Test this fix.
 - Test again after your next change, so new problems are caught early.
 
 ## Ready for more users?
